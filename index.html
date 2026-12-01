@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spike Python+</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Spike Python<em>+</em></h1>
+    <input id="name" aria-label="Projektname" maxlength="60">
+    <span class="spacer"></span>
+    <span class="hub"><i></i><span id="status">Nicht verbunden</span> <small id="battery"></small></span>
+    <button id="connect">Hub verbinden</button>
+  </header>
+
+  <aside class="left">
+    <h2>Projekte</h2>
+    <div class="row">
+      <button id="new">Neu</button>
+      <button id="open">Öffnen</button>
+      <button id="download" title="Strg+S">Speichern</button>
+      <input id="file" type="file" accept=".py,text/x-python,text/plain" hidden>
+    </div>
+    <ul id="projects"></ul>
+    <h2>Python-Hilfe</h2>
+    <div id="reference"></div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button id="run" class="primary" title="Strg+Enter">▶ Ausführen</button>
+      <button id="stop" class="danger" title="Strg+Punkt">■ Stopp</button>
+      <button id="upload">Nur übertragen</button>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <span class="spacer"></span>
+      <select id="slot" aria-label="Programm-Slot"></select>
+    </div>
+    <div class="editor">
+      <div class="gutter"><pre id="gutter" aria-hidden="true"></pre></div>
+      <div class="code">
+        <pre id="highlight" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Python-Code"></textarea>
+        <ul id="autocomplete" hidden></ul>
+      </div>
+    </div>
+    <div class="console-head"><h2>Konsole</h2><button id="clear">Leeren</button></div>
+    <pre id="console" role="log"></pre>
+  </main>
+
+  <aside class="right">
+    <h2>Anschlüsse</h2>
+    <div id="ports"></div>
+    <h2>Hub</h2>
+    <div id="matrix" aria-label="Lichtmatrix"></div>
+    <p id="imu"></p>
+    <p class="note">Inoffizielles Projekt, nicht mit der LEGO Gruppe verbunden.</p>
+  </aside>
+</body>
+</html>
