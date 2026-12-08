@@ -224,7 +224,9 @@ function renderDevices(devices) {
   const battery = byKind('battery');
   $('battery').textContent = battery ? `Akku ${battery.level} %` : '';
   const imu = byKind('imu');
-  $('imu').textContent = imu ? `Yaw ${imu.yaw} · Pitch ${imu.pitch} · Roll ${imu.roll}` : '';
+  // Der Hub liefert Zehntelgrad: durch 10 teilen und in Grad anzeigen.
+  const deg = (tenths) => `${(tenths / 10).toFixed(1)}°`;
+  $('imu').textContent = imu ? `Yaw ${deg(imu.yaw)} · Pitch ${deg(imu.pitch)} · Roll ${deg(imu.roll)}` : '';
   const matrix = byKind('matrix');
   pixels.forEach((p, i) => (p.style.opacity = 0.08 + 0.92 * Math.min(100, matrix?.pixels[i] ?? 0) / 100));
 }
